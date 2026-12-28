@@ -13,6 +13,7 @@ CREATE TABLE analysis_runs (
   following_total INTEGER NOT NULL,
   mutual_total INTEGER NOT NULL,
   non_followers_total INTEGER NOT NULL,
+  unknown_reciprocity_total INTEGER NOT NULL DEFAULT 0,
   protected_total INTEGER NOT NULL,
   candidates_total INTEGER NOT NULL,
   incomplete_total INTEGER NOT NULL,

@@ -20,6 +20,7 @@ test("importa partes JSON, remove duplicados e detecta lacunas", async () => {
     assert.deepEqual(result.following, ["carol"]);
     assert.deepEqual(result.missingFollowerParts, [2]);
     assert.equal(result.followerListComplete, false);
+    assert.deepEqual(result.missingFollowerParts, [2]);
     assert.equal(result.profileCounts[0].followersCount, 10000);
   } finally {
     await rm(root, { recursive: true, force: true });

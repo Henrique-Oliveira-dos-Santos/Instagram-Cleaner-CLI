@@ -8,7 +8,7 @@
   "scripts": {
     "start": "node src/index.js",
     "test": "node --test",
-    "check": "node --check src/index.js && node --check src/instagram/export-parser.js && node --check src/analyzer/analyze.js && node --check src/database/database.js && node --check src/database/store.js"
+    "check": "node --check src/index.js && node --check src/cli/menu.js && node --check src/cli/terminal.js && node --check src/instagram/export-parser.js && node --check src/analyzer/analyze.js && node --check src/classifier/classify-profile.js && node --check src/database/database.js && node --check src/database/store.js && node --check src/reports/csv.js && node --check src/utils/username.js"
   },
   "license": "MIT"
 }

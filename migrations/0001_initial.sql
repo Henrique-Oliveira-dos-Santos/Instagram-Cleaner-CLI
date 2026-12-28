@@ -16,6 +16,7 @@ CREATE TABLE analysis_runs (
   protected_total INTEGER NOT NULL,
   candidates_total INTEGER NOT NULL,
   incomplete_total INTEGER NOT NULL,
+  threshold_protected_total INTEGER NOT NULL DEFAULT 0,
   threshold INTEGER NOT NULL CHECK (threshold >= 0),
   follower_list_complete INTEGER NOT NULL CHECK (follower_list_complete IN (0, 1))
 );

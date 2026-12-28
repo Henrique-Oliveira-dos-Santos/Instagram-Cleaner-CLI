@@ -27,18 +27,11 @@ export function analyzeRelationships({
   for (const item of profileCounts ?? []) {
     const username = normalizeUsername(item?.username);
     const count = Number(item?.followersCount ?? item?.followers_count);
-    if (username && Number.isSafeInteger(count) && count >= 0) {
-      countMap.set(username, count);
-    }
+    if (username && Number.isSafeInteger(count) && count >= 0) countMap.set(username, count);
   }
 
   const results = followingNames.map((username) => {
-    const isKnownFollower = followerSet.has(username);
-    const followsYou = isKnownFollower
-      ? true
-      : followerListComplete
-        ? false
-        : null;
+    const followsYou = followerSet.has(username) ? true : followerListComplete ? false : null;
     const followersCount = countMap.has(username) ? countMap.get(username) : null;
     const classification = classifyProfile({
       followsYou,
@@ -59,12 +52,13 @@ export function analyzeRelationships({
   });
 
   const mutualTotal = results.filter((item) => item.followsYou === true).length;
-  const nonFollowersTotal = results.filter((item) => item.followsYou === false || item.followsYou === null).length;
+  const nonFollowersTotal = results.filter((item) => item.followsYou !== true).length;
   const candidateTotal = results.filter((item) => item.decision === "candidate").length;
   const protectedTotal = results.filter((item) => item.decision === "protected").length;
   const incompleteTotal = results.filter((item) =>
     item.reason === "followers_count_unknown" || item.reason === "follower_list_incomplete"
   ).length;
+  const thresholdProtectedTotal = results.filter((item) => item.reason === "above_threshold").length;
 
   return {
     followers: followerNames,
@@ -77,7 +71,8 @@ export function analyzeRelationships({
       nonFollowersTotal,
       candidatesTotal: candidateTotal,
       protectedTotal,
-      incompleteTotal
+      incompleteTotal,
+      thresholdProtectedTotal
     }
   };
 }

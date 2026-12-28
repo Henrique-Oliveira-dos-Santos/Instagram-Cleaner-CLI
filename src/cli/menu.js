@@ -41,6 +41,7 @@ function printSummary(run) {
   console.log("Conta: @" + run.account_username + " | Data: " + run.created_at);
   console.log("Seguidores: " + run.followers_total + " | Seguindo: " + run.following_total);
   console.log("Mutuos: " + run.mutual_total + " | Nao seguem de volta: " + run.non_followers_total);
+  console.log("Reciprocidade inconclusiva: " + run.unknown_reciprocity_total);
   console.log("Candidatos: " + run.candidates_total + " | Protegidos: " + run.protected_total);
   console.log("Protegidos por ultrapassar o limite: " + run.threshold_protected_total);
   console.log("Informacoes incompletas: " + run.incomplete_total);

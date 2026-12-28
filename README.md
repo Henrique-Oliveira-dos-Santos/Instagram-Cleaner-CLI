@@ -135,13 +135,16 @@ docs/             pesquisa e decisões técnicas
 ## Roadmap
 
 - [x] Repositório e planejamento técnico inicial.
-- [ ] Importação robusta de exportações JSON.
-- [ ] Motor de comparação e classificação.
-- [ ] Persistência SQLite e histórico.
-- [ ] CLI completa e relatórios CSV.
-- [ ] Testes de compatibilidade no Termux.
-- [ ] Documentação estável e versão 1.0.0.
-- [ ] Integração ao portfólio após validação.
+- [x] Base do importador JSON oficial e leitura de partes followers_N.
+- [x] Motor inicial de comparação, classificação e proteção.
+- [x] SQLite, migration inicial e histórico de análises.
+- [x] CLI inicial, configuração do limite e exportação CSV.
+- [x] Testes automatizados iniciais e workflow GitHub Actions.
+- [ ] Validar o HEAD atual no CI e no Termux real.
+- [ ] Testar com exportação real anonimizada e listas grandes.
+- [ ] Completar revisão paginada e fluxo de aprovação/rejeição.
+- [ ] Documentação final e versão estável 1.0.0.
+- [ ] Integração ao portfólio e README do perfil após validação.
 
 ## Créditos
 

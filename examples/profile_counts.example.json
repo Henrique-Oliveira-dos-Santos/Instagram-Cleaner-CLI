@@ -1,0 +1,17 @@
+{
+  "perfil_com_mais_de_10_mil": {
+    "followersCount": 12500,
+    "source": "verificacao manual",
+    "checkedAt": "2026-12-28T12:00:00-03:00"
+  },
+  "perfil_com_exatamente_10_mil": {
+    "followersCount": 10000,
+    "source": "verificacao manual",
+    "checkedAt": "2026-12-28T12:00:00-03:00"
+  },
+  "perfil_com_menos_de_10_mil": {
+    "followersCount": 850,
+    "source": "verificacao manual",
+    "checkedAt": "2026-12-28T12:00:00-03:00"
+  }
+}

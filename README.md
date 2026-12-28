@@ -34,7 +34,7 @@ O Instagram Cleaner CLI é um projeto independente de terminal, desenvolvido par
 - CLI compatível com navegação por teclado simples, sem depender de teclas de seta.
 - Relatório CSV local e histórico de análises.
 
-A quantidade de seguidores não costuma estar incluída na exportação das relações. Quando ela não estiver disponível, o programa classifica o perfil como **protegido / informação insuficiente**; nunca inventa nem consulta números por scraping. Uma fonte complementar manual poderá ser adicionada em formato documentado.
+A quantidade de seguidores não costuma estar incluída na exportação das relações. Quando ela não estiver disponível, o programa classifica o perfil como **protegido / informação insuficiente**; nunca inventa nem consulta números por scraping. Você pode complementar os números pela opção 6 do menu ou com um arquivo `profile_counts.json`; consulte [o formato documentado](docs/PROFILE_COUNTS.md) e o [exemplo](examples/profile_counts.example.json).
 
 ## Regras de classificação
 

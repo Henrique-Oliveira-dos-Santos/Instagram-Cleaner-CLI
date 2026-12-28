@@ -26,7 +26,9 @@ export function analyzeRelationships({
 
   for (const item of profileCounts ?? []) {
     const username = normalizeUsername(item?.username);
-    const count = Number(item?.followersCount ?? item?.followers_count);
+    const rawCount = item?.followersCount ?? item?.followers_count;
+    if (rawCount === null || rawCount === undefined || rawCount === "") continue;
+    const count = Number(rawCount);
     if (username && Number.isSafeInteger(count) && count >= 0) countMap.set(username, count);
   }
 

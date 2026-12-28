@@ -60,11 +60,11 @@ export function saveAnalysis(db, { accountUsername, sourceLabel, exportData, ana
 
     const stats = analysis.stats;
     const runResult = db.prepare(
-      "INSERT INTO analysis_runs(account_id, source_label, followers_total, following_total, mutual_total, non_followers_total, protected_total, candidates_total, incomplete_total, threshold_protected_total, threshold, follower_list_complete) " +
-      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      "INSERT INTO analysis_runs(account_id, source_label, followers_total, following_total, mutual_total, non_followers_total, unknown_reciprocity_total, protected_total, candidates_total, incomplete_total, threshold_protected_total, threshold, follower_list_complete) " +
+      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
     ).run(
       accountId, sourceLabel, stats.followersTotal, stats.followingTotal, stats.mutualTotal,
-      stats.nonFollowersTotal, stats.protectedTotal, stats.candidatesTotal, stats.incompleteTotal,
+      stats.nonFollowersTotal, stats.unknownReciprocityTotal, stats.protectedTotal, stats.candidatesTotal, stats.incompleteTotal,
       stats.thresholdProtectedTotal, threshold, exportData.followerListComplete ? 1 : 0
     );
     const runId = Number(runResult.lastInsertRowid);

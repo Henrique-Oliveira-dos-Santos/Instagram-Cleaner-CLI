@@ -4,8 +4,8 @@ import { analyzeRelationships } from "../analyzer/analyze.js";
 import { loadInstagramExport } from "../instagram/export-parser.js";
 import { getDataDirectory } from "../database/database.js";
 import {
-  addOperationLog, getHistory, getLatestChanges, getLatestRun, getRunResults,
-  getSetting, listProtectedUsernames, saveAnalysis, setManualProtection,
+  addOperationLog, getHistory, getLatestChanges, getLatestRun, getProfileCounts,
+  getRunResults, getSetting, listProtectedUsernames, saveAnalysis, setManualProtection,
   setSetting, upsertFollowerCount
 } from "../database/store.js";
 import { resultsToCsv } from "../reports/csv.js";
@@ -42,6 +42,7 @@ function printSummary(run) {
   console.log("Seguidores: " + run.followers_total + " | Seguindo: " + run.following_total);
   console.log("Mutuos: " + run.mutual_total + " | Nao seguem de volta: " + run.non_followers_total);
   console.log("Candidatos: " + run.candidates_total + " | Protegidos: " + run.protected_total);
+  console.log("Protegidos por ultrapassar o limite: " + run.threshold_protected_total);
   console.log("Informacoes incompletas: " + run.incomplete_total);
   console.log("Limite configurado: " + Number(run.threshold).toLocaleString("pt-BR"));
   if (!run.follower_list_complete) console.log(ui.red("ATENCAO: ha lacuna detectavel nos arquivos de seguidores; ausencias foram protegidas."));
@@ -56,12 +57,16 @@ async function importAndAnalyze(db, prompt) {
   console.log(ui.gray("Lendo arquivos localmente..."));
   const exportData = await loadInstagramExport(resolve(folder));
   const threshold = number(getSetting(db, "follower_threshold", "10000"), 10000);
-  const protectedUsernames = listProtectedUsernames(db);
+
+  const mergedCounts = new Map();
+  for (const row of getProfileCounts(db)) mergedCounts.set(row.username, row);
+  for (const row of exportData.profileCounts) mergedCounts.set(row.username, row);
+
   const analysis = analyzeRelationships({
     followers: exportData.followers,
     following: exportData.following,
-    profileCounts: exportData.profileCounts,
-    protectedUsernames,
+    profileCounts: [...mergedCounts.values()],
+    protectedUsernames: listProtectedUsernames(db),
     threshold,
     followerListComplete: exportData.followerListComplete
   });
@@ -80,7 +85,7 @@ async function importAndAnalyze(db, prompt) {
   if (exportData.missingFollowerParts.length) {
     console.log(ui.red("Partes ausentes detectadas: " + exportData.missingFollowerParts.join(", ")));
   }
-  if (!exportData.profileCounts.length) {
+  if (!mergedCounts.size) {
     console.log(ui.yellow("Nenhuma contagem adicional encontrada. Perfis nao reciprocos ficarao protegidos ate informar os numeros."));
   }
   printSummary(getLatestRun(db, account));
@@ -94,7 +99,7 @@ async function updateCount(db, prompt) {
     console.log(ui.red("Contagem invalida."));
     return;
   }
-  const source = await prompt.ask("Origem (ex.: verificacao manual em 28/12/2026): ") || "manual";
+  const source = await prompt.ask("Origem/data da verificacao (ex.: verificacao manual em 28/12/2026): ") || "manual";
   upsertFollowerCount(db, username, Number(countText), source);
   console.log(ui.green("Contagem salva. Ela sera usada na proxima analise."));
 }

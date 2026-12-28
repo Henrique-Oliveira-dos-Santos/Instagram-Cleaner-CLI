@@ -33,4 +33,6 @@ test("nao marca como nao-reciproco quem pode estar em parte ausente", () => {
   });
   assert.equal(result.results.find((row) => row.username === "talvez").followsYou, null);
   assert.equal(result.results.find((row) => row.username === "talvez").decision, "protected");
+  assert.equal(result.stats.nonFollowersTotal, 0);
+  assert.equal(result.stats.unknownReciprocityTotal, 1);
 });

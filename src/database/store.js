@@ -14,6 +14,13 @@ export function listProtectedUsernames(db) {
   return db.prepare("SELECT username FROM profiles WHERE manually_protected = 1").all().map((row) => row.username);
 }
 
+export function getProfileCounts(db) {
+  return db.prepare(
+    "SELECT username, followers_count AS followersCount, followers_count_source AS source, followers_count_checked_at AS checkedAt " +
+    "FROM profiles WHERE followers_count IS NOT NULL"
+  ).all();
+}
+
 export function setManualProtection(db, username, enabled, reason = "Protecao manual do usuario") {
   const normalized = normalizeUsername(username);
   if (!normalized) throw new TypeError("Nome de usuario invalido.");
@@ -53,12 +60,12 @@ export function saveAnalysis(db, { accountUsername, sourceLabel, exportData, ana
 
     const stats = analysis.stats;
     const runResult = db.prepare(
-      "INSERT INTO analysis_runs(account_id, source_label, followers_total, following_total, mutual_total, non_followers_total, protected_total, candidates_total, incomplete_total, threshold, follower_list_complete) " +
-      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      "INSERT INTO analysis_runs(account_id, source_label, followers_total, following_total, mutual_total, non_followers_total, protected_total, candidates_total, incomplete_total, threshold_protected_total, threshold, follower_list_complete) " +
+      "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
     ).run(
       accountId, sourceLabel, stats.followersTotal, stats.followingTotal, stats.mutualTotal,
       stats.nonFollowersTotal, stats.protectedTotal, stats.candidatesTotal, stats.incompleteTotal,
-      threshold, exportData.followerListComplete ? 1 : 0
+      stats.thresholdProtectedTotal, threshold, exportData.followerListComplete ? 1 : 0
     );
     const runId = Number(runResult.lastInsertRowid);
 

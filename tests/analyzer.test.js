@@ -25,6 +25,17 @@ test("compara listas, remove duplicados e aplica as regras", () => {
   assert.equal(result.results.find((row) => row.username === "sem_dado").decision, "protected");
 });
 
+test("contagem explicitamente nula nao vira zero", () => {
+  const result = analyzeRelationships({
+    followers: [],
+    following: ["sem_contagem"],
+    profileCounts: [{ username: "sem_contagem", followersCount: null }],
+    followerListComplete: true
+  });
+  assert.equal(result.results[0].followersCount, null);
+  assert.equal(result.results[0].decision, "protected");
+});
+
 test("nao marca como nao-reciproco quem pode estar em parte ausente", () => {
   const result = analyzeRelationships({
     followers: ["mutuo"],

@@ -40,7 +40,6 @@ export function analyzeRelationships({
       manuallyProtected: protectedSet.has(username),
       followerListComplete
     });
-
     return {
       username,
       followsYou,
@@ -52,7 +51,8 @@ export function analyzeRelationships({
   });
 
   const mutualTotal = results.filter((item) => item.followsYou === true).length;
-  const nonFollowersTotal = results.filter((item) => item.followsYou !== true).length;
+  const nonFollowersTotal = results.filter((item) => item.followsYou === false).length;
+  const unknownReciprocityTotal = results.filter((item) => item.followsYou === null).length;
   const candidateTotal = results.filter((item) => item.decision === "candidate").length;
   const protectedTotal = results.filter((item) => item.decision === "protected").length;
   const incompleteTotal = results.filter((item) =>
@@ -69,6 +69,7 @@ export function analyzeRelationships({
       followingTotal: followingNames.length,
       mutualTotal,
       nonFollowersTotal,
+      unknownReciprocityTotal,
       candidatesTotal: candidateTotal,
       protectedTotal,
       incompleteTotal,

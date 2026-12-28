@@ -78,12 +78,15 @@ async function parseProfileCounts(path) {
           ? { username, ...value }
           : { username, followersCount: value, source: "manual-file" }
       );
-  return rows.map((row) => ({
-    username: normalizeUsername(row.username ?? row.user),
-    followersCount: Number(row.followersCount ?? row.followers_count),
-    source: String(row.source ?? "manual-file"),
-    checkedAt: String(row.checkedAt ?? row.checked_at ?? new Date().toISOString())
-  })).filter((row) => row.username && Number.isSafeInteger(row.followersCount) && row.followersCount >= 0);
+  return rows.map((row) => {
+    const rawCount = row.followersCount ?? row.followers_count;
+    return {
+      username: normalizeUsername(row.username ?? row.user),
+      followersCount: rawCount === null || rawCount === undefined || rawCount === "" ? null : Number(rawCount),
+      source: String(row.source ?? "manual-file"),
+      checkedAt: String(row.checkedAt ?? row.checked_at ?? new Date().toISOString())
+    };
+  }).filter((row) => row.username && Number.isSafeInteger(row.followersCount) && row.followersCount >= 0);
 }
 
 export async function loadInstagramExport(directory) {

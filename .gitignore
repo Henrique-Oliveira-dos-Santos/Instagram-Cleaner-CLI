@@ -10,6 +10,11 @@ node_modules/
 coverage/
 reports/
 exports/
+.instagram-data/
 instagram-data/
+followers.json
+followers_*.json
+following.json
+profile_counts.json
 .DS_Store
 Thumbs.db
